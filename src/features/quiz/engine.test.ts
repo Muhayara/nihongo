@@ -99,3 +99,15 @@ describe("stroke judging", () => {
     expect(judgeStroke(line(54, 10, 54, 100, 12), expected)).toBe("miss");
   });
 });
+
+describe("streak", () => {
+  it("only counts when the last study day was today or yesterday", async () => {
+    const { liveStreak, dayKey } = await import("@/srs/days");
+    const now = new Date(2026, 9, 25, 12);
+    const day = (offset: number) => dayKey(new Date(now.getTime() - offset * 86_400_000));
+    expect(liveStreak({ current: 5, last: day(0) }, now)).toBe(5);
+    expect(liveStreak({ current: 5, last: day(1) }, now)).toBe(5);
+    expect(liveStreak({ current: 5, last: day(3) }, now)).toBe(0);
+    expect(liveStreak({ current: 0, last: null }, now)).toBe(0);
+  });
+});

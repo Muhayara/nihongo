@@ -2,7 +2,10 @@ import { create } from "zustand";
 import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
 import { del, get, set } from "idb-keyval";
 import type { ItemKey, Level } from "@/data/types";
+import { dayKey } from "./days";
 import { grade, learn, type CardRec, type Grade } from "./scheduler";
+
+export { dayKey, liveStreak } from "./days";
 
 const idbStorage: StateStorage = {
   getItem: async (name) => (await get<string>(name)) ?? null,
@@ -10,8 +13,6 @@ const idbStorage: StateStorage = {
   removeItem: (name) => del(name),
 };
 
-export const dayKey = (d = new Date()) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 export interface DayStat {
   reviews: number;

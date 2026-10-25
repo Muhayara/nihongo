@@ -12,7 +12,7 @@ import { dailyIndex, greeting, japaneseDate, WEEKDAYS } from "@/lib/jdate";
 import { kunPlain } from "@/lib/answer";
 import { cn } from "@/lib/ui";
 import { humanInterval, stageOf } from "@/srs/scheduler";
-import { dayKey, dueKeys, learnedToday, useSrs } from "@/srs/store";
+import { dayKey, dueKeys, learnedToday, liveStreak, useSrs } from "@/srs/store";
 import { nextLessons } from "@/srs/lessons";
 
 function useNow(ms = 30_000) {
@@ -43,6 +43,7 @@ export default function Home() {
   const g = greeting(new Date(now));
   const date = japaneseDate(new Date(now));
   const fresh = learnedCount === 0;
+  const currentStreak = liveStreak(streak, new Date(now));
 
   const label = (key: string) => (key.startsWith("k:") ? key.slice(2) : (data.vocabById.get(key.slice(2))?.w ?? ""));
 
@@ -141,10 +142,10 @@ export default function Home() {
           {!fresh && (
             <div className="rise mt-8 flex flex-wrap items-center gap-x-10 gap-y-6" style={{ animationDelay: "0.5s" }}>
               <div className="flex items-center gap-4">
-                <Hanko text={streak.current > 0 ? `${Math.min(streak.current, 99)}日` : "始"} size={64} />
+                <Hanko text={currentStreak > 0 ? `${Math.min(currentStreak, 99)}日` : "始"} size={64} />
                 <div>
                   <div className="text-sm text-ink">
-                    {streak.current} {t.home.streak}
+                    {currentStreak} {t.home.streak}
                   </div>
                   <div className="text-xs text-ink-faint">
                     {t.home.best} {streak.best}
