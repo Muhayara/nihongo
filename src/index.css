@@ -102,6 +102,18 @@
     position: relative;
     z-index: 1;
   }
+  /* Nothing may push the page sideways on a phone (large system font, stamp animations).
+     clip, unlike hidden, keeps position: sticky working. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+  /* A grid without a column template gets one column that never grows past its container.
+     The default (auto) lets one wide child, like an input at a large font size, widen the whole page.
+     Any grid-cols-* utility overrides this. */
+  :where(.grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
   ::selection {
     background: color-mix(in oklab, var(--shu) 30%, transparent);
   }

@@ -127,11 +127,13 @@ export function KanjiStudy({ k, data, compact = false }: { k: Kanji; data: Datas
           {examples.length ? (
             <ul className="mt-2 divide-y divide-ink/10">
               {examples.map((v) => (
-                <li key={v.id} className="flex items-center gap-3 py-2">
-                  <span className="min-w-20 font-kyokasho text-xl text-ink">{v.w}</span>
-                  <span className="min-w-24 font-kyokasho text-sm text-ink-soft">{v.r}</span>
-                  <span className="flex-1 truncate text-sm text-ink-faint">{v.m}</span>
-                  <StageBadge stage={stageOf(cards[`v:${v.id}`])} />
+                <li key={v.id} className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-0.5 py-2 sm:flex-nowrap sm:items-center">
+                  <span className="shrink-0 font-kyokasho text-xl text-ink sm:min-w-20">{v.w}</span>
+                  <span className="shrink-0 font-kyokasho text-sm text-ink-soft sm:min-w-24">{v.r}</span>
+                  <span className="w-full min-w-0 truncate text-sm text-ink-faint sm:w-auto sm:flex-1">{v.m}</span>
+                  <span className="hidden shrink-0 sm:inline">
+                    <StageBadge stage={stageOf(cards[`v:${v.id}`])} />
+                  </span>
                 </li>
               ))}
             </ul>

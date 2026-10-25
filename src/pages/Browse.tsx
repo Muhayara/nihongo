@@ -145,15 +145,20 @@ export default function Browse() {
           <ul className="divide-y divide-ink/10">
             {words.slice(0, limit).map((v) => (
               <li key={v.id}>
-                <Link to={`/word/${v.id}`} className="grid grid-cols-[minmax(5rem,9rem)_minmax(5rem,9rem)_1fr_auto] items-center gap-4 py-2.5 hover:bg-paper-2 sm:px-2">
-                  <span lang="ja" className="truncate font-kyokasho text-xl text-ink">
-                    {v.w}
+                <Link
+                  to={`/word/${v.id}`}
+                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-0.5 py-2.5 hover:bg-paper-2 sm:grid-cols-[minmax(5rem,9rem)_minmax(5rem,9rem)_minmax(0,1fr)_auto] sm:px-2"
+                >
+                  <span className="flex min-w-0 items-baseline gap-2 sm:contents">
+                    <span lang="ja" className="truncate font-kyokasho text-xl text-ink">
+                      {v.w}
+                    </span>
+                    <span lang="ja" className="truncate font-kyokasho text-sm text-ink-soft">
+                      {v.r}
+                    </span>
                   </span>
-                  <span lang="ja" className="truncate font-kyokasho text-sm text-ink-soft">
-                    {v.r}
-                  </span>
-                  <span className="truncate text-sm text-ink-faint">{v.m}</span>
-                  <span className="flex items-center gap-2">
+                  <span className="col-span-2 row-start-2 truncate text-sm text-ink-faint sm:col-span-1 sm:row-start-auto">{v.m}</span>
+                  <span className="col-start-2 row-start-1 flex items-center gap-2 sm:col-start-auto sm:row-start-auto">
                     <span className="hidden sm:inline">
                       <StageBadge stage={stageOf(cards[`v:${v.id}`])} />
                     </span>

@@ -94,7 +94,7 @@ function Session({ char }: { char: string }) {
       <PageTitle jp="書道" title={t.write.title} intro={t.write.intro} />
       <div className="grid gap-10 lg:grid-cols-[minmax(0,32rem)_1fr]">
         <div>
-          <div className="sheet relative p-3">
+          <div className="sheet relative overflow-hidden p-3">
             {strokes ? (
               <WritingPad
                 strokes={strokes}
@@ -225,7 +225,8 @@ function Session({ char }: { char: string }) {
               placeholder={t.write.pickPlaceholder}
               aria-label={t.write.pickPlaceholder}
               lang="ja"
-              className="min-w-0 flex-1 rounded-sm border border-ink/15 bg-transparent px-3 py-2 font-kyokasho text-lg outline-none placeholder:font-sans placeholder:text-sm placeholder:text-ink-faint focus:border-ink/50"
+              size={1}
+              className="w-0 min-w-0 flex-1 rounded-sm border border-ink/15 bg-transparent px-3 py-2 font-kyokasho text-lg outline-none placeholder:font-sans placeholder:text-sm placeholder:text-ink-faint focus:border-ink/50"
             />
             <Button type="submit" tone="ghost">
               {t.write.pick}
