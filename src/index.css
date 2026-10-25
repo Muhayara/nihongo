@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+/* Theme values live in CSS variables so 和紙 (washi) and 夜 (yoru) swap at runtime. */
+:root,
+[data-theme="washi"] {
+  --paper: #f3ede1;
+  --paper-2: #ebe3d3;
+  --paper-3: #ddd2bd;
+  --ink: #1c1a17;
+  --ink-soft: #4a443b;
+  --ink-faint: #8c8274;
+  --shu: #c4412b;
+  --ai: #2f4f7a;
+  --matcha: #5c7a3a;
+  --kin: #a88334;
+  --grain: 0.06;
+  /* Ordinal ramps (validated): growth stages and activity heat. */
+  --grow-1: #8fa96c;
+  --grow-2: #738f51;
+  --grow-3: #5a763c;
+  --grow-4: #43592b;
+  --grow-5: #2e3e1c;
+  --heat-0: #e2d9c6;
+  --heat-1: #d9876d;
+  --heat-2: #c66147;
+  --heat-3: #ad4129;
+  --heat-4: #8a301e;
+  --heat-5: #652214;
+  color-scheme: light;
+}
+
+[data-theme="yoru"] {
+  --paper: #13110e;
+  --paper-2: #1c1915;
+  --paper-3: #2c2721;
+  --ink: #ece3d2;
+  --ink-soft: #b9ae9c;
+  --ink-faint: #7b7264;
+  --shu: #e0573c;
+  --ai: #8aa7d6;
+  --matcha: #9bbb6a;
+  --kin: #d8b36a;
+  --grain: 0.09;
+  --grow-1: #4f6435;
+  --grow-2: #6a8445;
+  --grow-3: #87a456;
+  --grow-4: #a6c46f;
+  --grow-5: #c9e09c;
+  --heat-0: #26221c;
+  --heat-1: #843a28;
+  --heat-2: #ad482f;
+  --heat-3: #d25a3c;
+  --heat-4: #ec8466;
+  --heat-5: #f6b4a0;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-shu: var(--shu);
+  --color-ai: var(--ai);
+  --color-matcha: var(--matcha);
+  --color-kin: var(--kin);
+
+  --font-mincho: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-kyokasho: "Klee One", "Shippori Mincho", serif;
+  --font-sans: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+}
+
+@theme {
+  --ease-ink: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+  }
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100svh;
+    position: relative;
+  }
+  /* Paper grain: an SVG turbulence texture over the whole page. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: var(--grain);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.27  0 0 0 0 0.15  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--shu) 30%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--shu);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .sheet {
+    background: color-mix(in oklab, var(--paper-2) 82%, transparent);
+    border: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+    border-radius: 2px;
+    box-shadow:
+      0 1px 0 color-mix(in oklab, #fff 40%, transparent) inset,
+      0 18px 40px -28px color-mix(in oklab, var(--ink) 45%, transparent);
+  }
+  .label {
+    font-size: 0.6875rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .brush-underline {
+    background-image: linear-gradient(transparent 62%, color-mix(in oklab, var(--shu) 28%, transparent) 62%, color-mix(in oklab, var(--shu) 28%, transparent) 88%, transparent 88%);
+  }
+  .answer {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid color-mix(in oklab, var(--ink) 25%, transparent);
+    padding: 0.6rem 0.25rem;
+    text-align: center;
+    font-size: 1.5rem;
+    outline: none;
+    transition: border-color 0.25s;
+  }
+  .answer:focus {
+    border-color: var(--ink);
+  }
+}
+
+@utility tategaki {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.7s var(--ease-ink) both;
+}
+
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    transform: scale(2.2) rotate(-14deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.92) rotate(-6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-8deg);
+  }
+}
+.stamp {
+  animation: stamp 0.55s var(--ease-ink) both;
+}
+
+@keyframes bleed {
+  from {
+    filter: blur(6px);
+    opacity: 0;
+    letter-spacing: 0.2em;
+  }
+  to {
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+.bleed {
+  animation: bleed 0.9s var(--ease-ink) both;
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+@keyframes shake2 {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+.shake {
+  animation: shake 0.4s both;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes petal {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--drift), 110vh, 0) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
