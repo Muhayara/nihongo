@@ -43,8 +43,28 @@ export default function Kana() {
             value={script}
             onChange={setScript}
             options={[
-              { value: "hira", label: "ひらがな" },
-              { value: "kata", label: "カタカナ" },
+              {
+                value: "hira",
+                label: (
+                  <>
+                    Hiragana{" "}
+                    <span lang="ja" className="ml-1 font-kyokasho opacity-70">
+                      あ
+                    </span>
+                  </>
+                ),
+              },
+              {
+                value: "kata",
+                label: (
+                  <>
+                    Katakana{" "}
+                    <span lang="ja" className="ml-1 font-kyokasho opacity-70">
+                      ア
+                    </span>
+                  </>
+                ),
+              },
             ]}
           />
         }
@@ -176,8 +196,8 @@ function Drill({ script }: { script: Script }) {
           }}
           options={[
             { value: "basic", label: t.kana.basic },
-            { value: "dakuon", label: "+ ゛゜" },
-            { value: "all", label: "+ ゃゅょ" },
+            { value: "dakuon", label: "+ Dakuon" },
+            { value: "all", label: "+ Yōon" },
           ]}
         />
       </div>

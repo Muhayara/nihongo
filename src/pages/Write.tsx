@@ -8,6 +8,7 @@ import { useData } from "@/data/context";
 import { isKanaChar, romajiOf } from "@/data/kana";
 import { useStrokes } from "@/data/load";
 import { kunPlain } from "@/lib/answer";
+import { searchCharacters } from "@/lib/search";
 import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/ui";
 import { useSrs } from "@/srs/store";
@@ -49,6 +50,7 @@ function Session({ char }: { char: string }) {
   const [misses, setMisses] = useState(0);
   const [done, setDone] = useState(false);
   const [picker, setPicker] = useState("");
+  const hits = useMemo(() => searchCharacters(picker, data, 12), [picker, data]);
 
   const learned = useMemo(
     () =>
@@ -210,28 +212,59 @@ function Session({ char }: { char: string }) {
             )}
           </div>
 
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              const c = [...picker.trim()][0];
-              if (c && (data.kanjiByChar.has(c) || isKanaChar(c))) navigate(`/write/${c}`);
-              setPicker("");
-            }}
-            className="flex gap-2"
-          >
-            <input
-              value={picker}
-              onChange={(e) => setPicker(e.target.value)}
-              placeholder={t.write.pickPlaceholder}
-              aria-label={t.write.pickPlaceholder}
-              lang="ja"
-              size={1}
-              className="w-0 min-w-0 flex-1 rounded-sm border border-ink/15 bg-transparent px-3 py-2 font-kyokasho text-lg outline-none placeholder:font-sans placeholder:text-sm placeholder:text-ink-faint focus:border-ink/50"
-            />
-            <Button type="submit" tone="ghost">
-              {t.write.pick}
-            </Button>
-          </form>
+          <div>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (hits[0]) navigate(`/write/${hits[0].char}`);
+              }}
+              className="flex gap-2"
+              role="search"
+            >
+              <input
+                value={picker}
+                onChange={(e) => setPicker(e.target.value)}
+                placeholder={t.write.pickPlaceholder}
+                aria-label={t.write.pickPlaceholder}
+                autoComplete="off"
+                autoCapitalize="off"
+                spellCheck={false}
+                size={1}
+                className="w-0 min-w-0 flex-1 rounded-sm border border-ink/15 bg-transparent px-3 py-2 text-base outline-none placeholder:text-sm placeholder:text-ink-faint focus:border-ink/50"
+              />
+              <Button type="submit" tone="ghost" disabled={!hits.length}>
+                {t.write.pick}
+              </Button>
+            </form>
+            {picker.trim() ? (
+              hits.length ? (
+                <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={t.write.results}>
+                  {hits.map((h, i) => (
+                    <li key={h.char}>
+                      <Link
+                        to={`/write/${h.char}`}
+                        className={cn(
+                          "flex max-w-44 items-center gap-2 rounded-sm border px-2.5 py-1.5 transition-colors hover:border-shu",
+                          i === 0 ? "border-ink/40" : "border-ink/10",
+                        )}
+                      >
+                        <span lang="ja" className="font-kyokasho text-xl leading-none text-ink">
+                          {h.char}
+                        </span>
+                        <span className="min-w-0 truncate text-[11px] text-ink-faint">
+                          {h.kind === "kanji" ? h.label : `${h.label} · ${h.kind === "hiragana" ? "Hiragana" : "Katakana"}`}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-3 text-xs text-ink-faint">{t.write.noMatch}</p>
+              )
+            ) : (
+              <p className="mt-2 text-[11px] text-ink-faint">{t.write.searchHint}</p>
+            )}
+          </div>
         </aside>
       </div>
     </div>

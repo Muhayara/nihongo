@@ -140,8 +140,11 @@ const en = {
     firstTry: "strokes right first time",
     again: "Write it again",
     written: "Written",
-    noneLearned: "Learn a few kanji first, or type any kanji or kana below.",
-    pickPlaceholder: "Type a kanji or kana",
+    noneLearned: "Learn a few kanji first, or search below by English meaning, romaji or kana.",
+    pickPlaceholder: "Search: water, mizu, ka, 水…",
+    searchHint: "English meaning, a reading in romaji, a kana sound, or the character itself.",
+    noMatch: "No kanji or kana matches that.",
+    results: "Search results",
   },
   stats: {
     title: "Your garden",
@@ -241,6 +244,7 @@ const en = {
     cta: "New to Japanese? Start with kana",
   },
   notFound: "This page wandered off. Even the brush cannot find it.",
+  credit: { by: "Made by" },
   crash: "The ink ran. This part of SUMI could not load, maybe because you are offline.",
   reload: "Reload",
 };
@@ -387,8 +391,11 @@ const id: Dict = {
     firstTry: "goresan benar pada percobaan pertama",
     again: "Tulis lagi",
     written: "Ditulis",
-    noneLearned: "Pelajari beberapa kanji dulu, atau ketik kanji atau kana apa saja di bawah.",
-    pickPlaceholder: "Ketik kanji atau kana",
+    noneLearned: "Pelajari beberapa kanji dulu, atau cari di bawah dengan arti bahasa Inggris, romaji, atau kana.",
+    pickPlaceholder: "Cari: water, mizu, ka, 水…",
+    searchHint: "Makna bahasa Inggris, bacaan dalam romaji, bunyi kana, atau karakternya langsung.",
+    noMatch: "Tidak ada kanji atau kana yang cocok.",
+    results: "Hasil pencarian",
   },
   stats: {
     title: "Kebunmu",
@@ -488,6 +495,7 @@ const id: Dict = {
     cta: "Baru belajar bahasa Jepang? Mulai dari kana",
   },
   notFound: "Halaman ini tersesat. Kuas pun tak bisa menemukannya.",
+  credit: { by: "Dibuat oleh" },
   crash: "Tintanya luber. Bagian SUMI ini gagal dimuat, mungkin karena sedang offline.",
   reload: "Muat ulang",
 };

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Credit } from "@/components/Shell";
 import { Button, PageTitle, Segmented, Toggle } from "@/components/ui";
 import { useData } from "@/data/context";
 import { GOJUON, toKatakanaChar } from "@/data/kana";
@@ -261,6 +262,9 @@ export default function Settings() {
 
       <section className="mt-12">
         <h2 className="label">{t.settings.credits}</h2>
+        <div className="mt-4 flex text-xs text-ink-faint">
+          <Credit />
+        </div>
         <ul className="mt-4 space-y-3 text-xs leading-relaxed text-ink-soft">
           <li>
             <a className="text-ink underline-offset-4 hover:underline" href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project" target="_blank" rel="noreferrer">
